@@ -23,6 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 
+collisionCheck_myFlow.js
 package-lock.json
 configRlsSupabase.sql
 functionDbOverlap.sql

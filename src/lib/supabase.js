@@ -7,6 +7,6 @@ if(!supabaseUrl || !supabasePubKey) {
     throw new Error("Supabase URL or SupabasePubKey is missing, please check .env local file");
 }
 
-const supabase = createClient(supabasePubKey, supabasePubKey);
+const supabase = createClient(supabaseUrl, supabasePubKey);
 
 export default supabase;

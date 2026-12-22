@@ -1,5 +1,7 @@
 import { Toaster } from "react-hot-toast"
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
+import AuthPage from "./pages/AuthPage.jsx"
+import DashboardPage from "./pages/DashboardPage.jsx"
 
 function App() {
 
@@ -31,7 +33,8 @@ function App() {
       />
 
       <Routes>
-        <Route></Route>
+        <Route path="/" element={<DashboardPage />} />
+        <Route path="/auth" element={<AuthPage/>} />
       </Routes>
     </Router>
   )
