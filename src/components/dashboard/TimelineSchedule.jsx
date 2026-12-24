@@ -15,7 +15,14 @@ const HOURS = Array.from(
     (_, index) => START_HOUR + index
 );
 
-function TimelineSchedule({tasks, categories, selectedDate}) {
+function TimelineSchedule({
+    tasks,
+    categories,
+    selectedDate,
+    onToggleComplete,
+    onEditTask,
+    onDeleteTask,
+}) {
 
     return (
         <section
@@ -71,6 +78,9 @@ function TimelineSchedule({tasks, categories, selectedDate}) {
                                 heightPx={heightPx}
                                 category={category}
                                 task={task}
+                                onToggleComplete={onToggleComplete}
+                                onEditTask={onEditTask}
+                                onDeleteTask={onDeleteTask}
                             />
                         )
                     })}

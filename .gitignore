@@ -28,3 +28,6 @@ package-lock.json
 configRlsSupabase.sql
 functionDbOverlap.sql
 .env
+.agents
+docs
+roadmap.md

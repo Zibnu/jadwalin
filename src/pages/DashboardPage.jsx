@@ -91,14 +91,16 @@ const DUMMY_TASKS = [
 ];
 
 function DashboardPage() {
+  const [tasks, setTasks] = useState(DUMMY_TASKS);
+  const [editingTask, setEditingTask] = useState(null);
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [selectedCategoryId, setSelectedCategoryId] = useState("all");
 
 
   const selectedDateStr = format(selectedDate, "yyyy-MM-dd");
-
+  
   // Filter task berdasarkan tanggal yang dipilih dan kategori yang dipilih
-  const tasksForSelectedDate = DUMMY_TASKS.filter(
+  const tasksForSelectedDate = tasks.filter(
     (task) => task.task_date === selectedDateStr
   );
 
@@ -111,6 +113,42 @@ function DashboardPage() {
   const handleResetToday = () => setSelectedDate(new Date());
 
   const handleSelectCategory = (categoryId) => setSelectedCategoryId(categoryId);
+
+  const handleToggleComplete = (taskId) => {
+    setTasks((prev) =>
+      prev.map((task) =>
+        task.id === taskId ? { ...task ,is_completed: !task.is_completed } : task
+      )
+    );
+  };
+
+  const handleAddTask = ({ title, description,start_time, end_time }) => {
+    const newTask = {
+      id: `task-${Date.now()}`,
+      category_id: selectedCategoryId === "all" ? "cat-1" : selectedCategoryId,
+      title,
+      description,
+      task_date: selectedDateStr,
+      start_time,
+      end_time,
+      is_completed: false,
+    };
+    setTasks((prev) => [...prev, newTask]);
+  };
+
+  const handleUpdateTask = (updatedTask) => {
+    setTasks((prev) =>
+      prev.map((task) => (task.id === updatedTask.id ? updatedTask : task))
+    );
+    setEditingTask(null);
+  };
+
+  const handleDeleteTask = (taskId) => {
+    setTasks((prev) => prev.filter((task) => task.id !== taskId));
+    if (editingTask?.id === taskId) {
+      setEditingTask(null);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col">
@@ -137,10 +175,18 @@ function DashboardPage() {
           selectedDate={selectedDate}
           tasks={filteredTasks}
           categories={DUMMY_CATEGORIES}
+          onToggleComplete={handleToggleComplete}
+          onEditTask={setEditingTask}
+          onDeleteTask={handleDeleteTask}
         />
 
-        {/* Right Panel: Modal-style Form (UI Only) */}
-        <AddEventForm/>
+        {/* Right Panel: Form Tambah & Edit Task */}
+        <AddEventForm
+          editingTask={editingTask}
+          onAddTask={handleAddTask}
+          onUpdateTask={handleUpdateTask}
+          onCancelEdit={() => setEditingTask(null)}
+        />
       </main>
     </div>
   );
