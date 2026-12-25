@@ -16,7 +16,7 @@ Small idea > Prompt 1 > Analisis (file, alur, per function) > Ubah sendiri > Pro
   - Selesai jika: tampil rapi di desktop dan HP
 - [x] **T-04** CRUD dengan `useState` (tambah, edit, hapus, checklist selesai)
   - Selesai jika: semua aksi mengubah tampilan tanpa reload
-- [ ] **T-05** Function `checkIsOverlap` dengan `areIntervalsOverlapping`
+- [x] **T-05** Function `checkIsOverlap` dengan `areIntervalsOverlapping`
   - Selesai jika: lolos tes di bawah
   - Tes dengan jadwal lama 13:00-14:00: 13:30-14:30 bentrok, 12:00-15:00 bentrok, 14:00-15:00 tidak bentrok, edit task itu sendiri tidak bentrok
 - [ ] **T-06** Validasi dan toast
@@ -64,18 +64,6 @@ Small idea > Prompt 1 > Analisis (file, alur, per function) > Ubah sendiri > Pro
 |---|---|
 | Fase 1 | Marathon Anime 6 Eps |
 | Fase 2 | Bermain game 2 jam |
-| Fase 3 | Membaca komik/novel 1 sepuasnya |
+| Fase 3 | Membaca komik/novel  sepuasnya |
 | Fase 4 | Seharian tanpa koding |
 | Fase 5 | Membeli mie setan level 1 |
-
-feat(dashboard): implement task CRUD with       
-    useState (T-04)
-  
-    - Add create, update, delete, and toggle        
-    complete handlers in DashboardPage
-    - Support add/edit mode and description input in
-    AddEventForm
-    - Add complete, edit, and delete buttons in     
-    TaskCard
-    - Add T-04 docs and update roadmap &            
-    lesson-learned
