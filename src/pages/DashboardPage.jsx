@@ -4,6 +4,7 @@ import AddEventForm from "../components/dashboard/AddEventForm";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import CategorySelector from "../components/dashboard/CategorySelector";
 import TimelineSchedule from "../components/dashboard/TimelineSchedule";
+import toast from "react-hot-toast";
 
 // Dummy categories mengikuti struktur tabel `categories` di schema.sql
 const DUMMY_CATEGORIES = [
@@ -144,10 +145,13 @@ function DashboardPage() {
   };
 
   const handleDeleteTask = (taskId) => {
+    const taskDeleted = tasks.find((item) => item.id === taskId);
     setTasks((prev) => prev.filter((task) => task.id !== taskId));
     if (editingTask?.id === taskId) {
       setEditingTask(null);
     }
+
+    toast.success(`Task ${taskDeleted?.title} berhasil dihapus`);
   };
 
   return (
@@ -183,6 +187,8 @@ function DashboardPage() {
         {/* Right Panel: Form Tambah & Edit Task */}
         <AddEventForm
           editingTask={editingTask}
+          tasks={tasks}
+          selectedDateStr={selectedDateStr}
           onAddTask={handleAddTask}
           onUpdateTask={handleUpdateTask}
           onCancelEdit={() => setEditingTask(null)}

@@ -19,7 +19,7 @@ Small idea > Prompt 1 > Analisis (file, alur, per function) > Ubah sendiri > Pro
 - [x] **T-05** Function `checkIsOverlap` dengan `areIntervalsOverlapping`
   - Selesai jika: lolos tes di bawah
   - Tes dengan jadwal lama 13:00-14:00: 13:30-14:30 bentrok, 12:00-15:00 bentrok, 14:00-15:00 tidak bentrok, edit task itu sendiri tidak bentrok
-- [ ] **T-06** Validasi dan toast
+- [x] **T-06** Validasi dan toast
   - Selesai jika: bentrok atau jam selesai <= jam mulai membuat Save disabled atau ditolak, dengan pesan yang menyebut task yang bentrok
 
 ## Fase 2: Database

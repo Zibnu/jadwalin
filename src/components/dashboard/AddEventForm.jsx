@@ -1,11 +1,38 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { FiPlus, FiSave, FiX } from "react-icons/fi";
+import { checkIsOverlap } from "../../utils/collisionCheck_myFlow";
 
-function AddEventForm({ editingTask, onAddTask, onUpdateTask, onCancelEdit }) {
+function AddEventForm({
+    editingTask,
+    tasks = [],
+    selectedDateStr,
+    onAddTask,
+    onUpdateTask,
+    onCancelEdit,
+}) {
     const [taskName, setTaskName] = useState("");
     const [description, setDescription] = useState("");
-    const [startTime, setStartTime] = useState("09:00");
-    const [endTime, setEndTime] = useState("10:00");
+    const [startTime, setStartTime] = useState("07:00");
+    const [endTime, setEndTime] = useState("08:00");
+
+    const isInvalidTime = Boolean(startTime && endTime && endTime <= startTime);
+    const overlappingTask = !isInvalidTime
+        ? checkIsOverlap({
+              startTime,
+              endTime,
+              taskDate: selectedDateStr,
+              existingTasks: tasks,
+              editingTaskId: editingTask?.id ?? null,
+          })
+        : null;
+
+    let validationError = "";
+    if (isInvalidTime) {
+        validationError = "Jam selesai harus lebih besar dari jam mulai";
+    } else if (overlappingTask) {
+        validationError = `Jam ${startTime} - ${endTime} bentrok dengan task '${overlappingTask.title}'`;
+    }
 
     // Sinkronkan isi form saat user memilih task untuk diedit (atau membatalkan edit)
     useEffect(() => {
@@ -17,13 +44,17 @@ function AddEventForm({ editingTask, onAddTask, onUpdateTask, onCancelEdit }) {
         } else {
             setTaskName("");
             setDescription("");
-            setStartTime("09:00");
-            setEndTime("10:00");
+            setStartTime("07:00");
+            setEndTime("08:00");
         }
     }, [editingTask]);
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        if (validationError) {
+            toast.error(validationError);
+            return;
+        }
         if (!taskName.trim()) return;
 
         if (editingTask) {
@@ -34,6 +65,7 @@ function AddEventForm({ editingTask, onAddTask, onUpdateTask, onCancelEdit }) {
                 start_time: startTime,
                 end_time: endTime,
             });
+            toast.success("Task berhasil diperbarui");
         } else {
             onAddTask({
                 title: taskName.trim(),
@@ -41,8 +73,11 @@ function AddEventForm({ editingTask, onAddTask, onUpdateTask, onCancelEdit }) {
                 start_time: startTime,
                 end_time: endTime,
             });
+            toast.success("Task berhasil ditambahkan");
             setTaskName("");
             setDescription("");
+            setStartTime("");
+            setEndTime("");
         }
     };
 
@@ -139,10 +174,17 @@ function AddEventForm({ editingTask, onAddTask, onUpdateTask, onCancelEdit }) {
                     </div>
                 </div>
 
+                {validationError && (
+                    <p className="text-xs text-red-400 bg-red-950/50 border border-red-500/40 rounded-xl px-3 py-2">
+                        {validationError}
+                    </p>
+                )}
+
                 <div className="mt-2 flex gap-2">
                     <button 
                         type="submit"
-                        className="flex-1 flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl transition shadow-md cursor-pointer"
+                        disabled={Boolean(validationError)}
+                        className="flex-1 flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-2.5 px-4 rounded-xl transition shadow-md cursor-pointer"
                     >
                         {editingTask ? <FiSave className="text-lg" /> : <FiPlus className="text-lg" />}
                         {editingTask ? "Save" : "Add"}
