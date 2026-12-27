@@ -24,15 +24,13 @@ CREATE TABLE public.tasks (
     category_id UUID REFERENCES public.categories(id) ON DELETE SET NULL,
     title VARCHAR(255) NOT NULL,
     description TEXT,
-    task_date DATE NOT NULL,
-    start_time TIME NOT NULL,
-    end_time TIME NOT NULL,
+    start_time TIMESTAMPTZ NOT NULL,
+    end_time TIMESTAMPTZ NOT NULL,
     is_completed BOOLEAN DEFAULT false,
     google_event_id TEXT,
-    sync_status VARCHAR(20) DEFAULT 'none',
+    sync_status VARCHAR(20) DEFAULT NULL CHECK (sync_status IN ('pending', 'synced', 'failed')),
     created_at TIMESTAMPTZ DEFAULT now(),
     updated_at TIMESTAMPTZ DEFAULT now(),
-    
     -- Validasi dasar: jam selesai harus lebih besar dari jam mulai
     CONSTRAINT check_valid_time_range CHECK (end_time > start_time)
 );

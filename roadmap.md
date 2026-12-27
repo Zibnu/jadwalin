@@ -23,7 +23,7 @@ Small idea > Prompt 1 > Analisis (file, alur, per function) > Ubah sendiri > Pro
   - Selesai jika: bentrok atau jam selesai <= jam mulai membuat Save disabled atau ditolak, dengan pesan yang menyebut task yang bentrok
 
 ## Fase 2: Database
-- [ ] **T-07** Setup tabel Supabase
+- [x] **T-07** Setup tabel Supabase
   - Kolom minimal: `id, user_id, title, description, category, start_time, end_time (timestamptz), is_done, google_event_id`
   - (+) `sync_status` (`pending`, `synced`, `failed`, atau NULL jika tidak di-sync)
   - (+) Constraint anti bentrok di Postgres dan cek `end_time > start_time`
