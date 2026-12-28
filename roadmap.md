@@ -27,7 +27,7 @@ Small idea > Prompt 1 > Analisis (file, alur, per function) > Ubah sendiri > Pro
   - Kolom minimal: `id, user_id, title, description, category, start_time, end_time (timestamptz), is_done, google_event_id`
   - (+) `sync_status` (`pending`, `synced`, `failed`, atau NULL jika tidak di-sync)
   - (+) Constraint anti bentrok di Postgres dan cek `end_time > start_time`
-- [ ] **T-08** RLS dan policy
+- [x] **T-08** RLS dan policy
   - Selesai jika: user A tidak bisa membaca atau mengubah data user B
   - Catatan: tes penuh dengan dua akun dilakukan setelah T-12
 - [ ] **T-09** Hubungkan CRUD React ke Supabase
