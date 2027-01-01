@@ -30,7 +30,7 @@ Small idea > Prompt 1 > Analisis (file, alur, per function) > Ubah sendiri > Pro
 - [x] **T-08** RLS dan policy
   - Selesai jika: user A tidak bisa membaca atau mengubah data user B
   - Catatan: tes penuh dengan dua akun dilakukan setelah T-12
-- [ ] **T-09** Hubungkan CRUD React ke Supabase
+- [x] **T-09** Hubungkan CRUD React ke Supabase
   - Selesai jika: data tetap ada setelah reload
   - Catatan: karena login baru ada di T-12, pakai login sementara (misalnya email test) supaya RLS bisa dilewati dengan benar. Jangan matikan RLS.
 
