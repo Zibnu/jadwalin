@@ -13,8 +13,8 @@ function AddEventForm({
 }) {
     const [taskName, setTaskName] = useState("");
     const [description, setDescription] = useState("");
-    const [startTime, setStartTime] = useState("07:00");
-    const [endTime, setEndTime] = useState("08:00");
+    const [startTime, setStartTime] = useState("");
+    const [endTime, setEndTime] = useState("");
 
     const isInvalidTime = Boolean(startTime && endTime && endTime <= startTime);
     const overlappingTask = !isInvalidTime
@@ -44,8 +44,8 @@ function AddEventForm({
         } else {
             setTaskName("");
             setDescription("");
-            setStartTime("07:00");
-            setEndTime("08:00");
+            setStartTime("");
+            setEndTime("");
         }
     }, [editingTask]);
 
