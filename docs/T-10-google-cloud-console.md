@@ -28,7 +28,7 @@ Tidak ada file kode aplikasi yang dibuat atau diubah pada task ini; seluruh konf
 ## Side Effect
 - Selama status aplikasi masih **Testing**, hanya email yang terdaftar di *Test users* yang boleh login.
 - **Refresh token** otomatis kedaluwarsa setelah **7 hari** (akan memunculkan `invalid_grant` sehingga user perlu login ulang).
-- *Authorized redirect URIs* masih kosong dan wajib diisi pada T-11 sebelum login diuji.
+- *Authorized redirect URIs* masih kosong dan wajib diisi pada T-11 sebelum login diuji. effect ini mengakibatkan google melempar error `400: redirect_uri_missmatch`
 
 ## Cara Mengetes
 Verifikasi penuh alur login dilakukan setelah T-11 dan T-12 selesai:

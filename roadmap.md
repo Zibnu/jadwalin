@@ -35,7 +35,7 @@ Small idea > Prompt 1 > Analisis (file, alur, per function) > Ubah sendiri > Pro
   - Catatan: karena login baru ada di T-12, pakai login sementara (misalnya email test) supaya RLS bisa dilewati dengan benar. Jangan matikan RLS.
 
 ## Fase 3: Auth
-- [ ] **T-10** Google Cloud Console: aktifkan Calendar API, consent screen External mode Testing, tambah test users, buat OAuth Client ID
+- [x] **T-10** Google Cloud Console: aktifkan Calendar API, consent screen External mode Testing, tambah test users, buat OAuth Client ID
 - [ ] **T-11** Google provider di Supabase (Client ID, Client Secret, callback URL)
 - [ ] **T-12** Login dan protected route, termasuk (+) halaman landing
   - Selesai jika: Dashboard tidak bisa dibuka tanpa login, dan `provider_refresh_token` berhasil diterima
